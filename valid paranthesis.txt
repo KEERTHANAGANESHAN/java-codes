@@ -1,0 +1,58 @@
+class Node {
+    char data;
+    Node next;
+    Node(char data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+class Stack {
+    Node head;
+
+    void push(char data) {
+        Node newNode = new Node(data);
+        newNode.next = head;
+        head = newNode;
+    }
+
+    char pop() {
+        if (isEmpty()) {
+            return '\0';  
+        }
+        char topData = head.data;
+        head = head.next;
+        return topData;
+    }
+
+    boolean isEmpty() {
+        return head == null;
+    }
+
+    boolean checkParenthesis(String s) {
+        for (char c : s.toCharArray()) {
+            if (c == '(' || c == '{' || c == '[') {
+                push(c);
+            } else if (c == ')' || c == '}' || c == ']') {
+                if (isEmpty()) {
+                    return false;
+                }
+                char popped = pop();
+                if ((c == ')' && popped != '(') || 
+                    (c == '}' && popped != '{') || 
+                    (c == ']' && popped != '[')) {
+                    return false;
+                }
+            }
+        }
+        return isEmpty();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Stack st = new Stack();
+        String test = "{()[()]}";
+        boolean result = st.checkParenthesis(test);
+        System.out.println( result);
+    }
+}
